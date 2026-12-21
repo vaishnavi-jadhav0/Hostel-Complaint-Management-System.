@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}
+Report an Issue
+{% endblock %}
+
+
+{% block content %}
+
+<div class="complaint-page">
+
+    <div class="complaint-header">
+
+        <p class="section-label">
+            LET US KNOW ♡
+        </p>
+
+        <h1>
+            What's bothering you?
+        </h1>
+
+        <p>
+            Tell us about the issue and we'll
+            make sure it reaches the right person.
+        </p>
+
+    </div>
+
+
+    <div class="complaint-card">
+
+        <form method="POST">
+
+            <label>
+                What is the issue about?
+            </label>
+
+
+            <select name="category" required>
+
+                <option value="">
+                    Choose a category
+                </option>
+
+                <option>Water Supply</option>
+
+                <option>Electricity</option>
+
+                <option>Room Maintenance</option>
+
+                <option>Bathroom</option>
+
+                <option>Cleanliness</option>
+
+                <option>Mess / Food</option>
+
+                <option>Wi-Fi / Internet</option>
+
+                <option>Security</option>
+
+                <option>Laundry</option>
+
+                <option>Pest Control</option>
+
+                <option>Common Area</option>
+
+                <option>Other</option>
+
+            </select>
+
+
+            <label>
+                Tell us a little more
+            </label>
+
+
+            <textarea
+                name="description"
+                placeholder="Describe your problem here..."
+                required>
+            </textarea>
+
+
+            <button type="submit">
+                Submit complaint ✿
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

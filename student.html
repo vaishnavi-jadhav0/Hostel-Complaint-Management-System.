@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Space | HostelBloom
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-head">
+
+        <div>
+
+            <p class="section-label">
+                MY HOSTEL SPACE
+            </p>
+
+            <h1>
+                Hello, {{ name }} ♡
+            </h1>
+
+            <p>
+                Here's what's happening with your complaints.
+            </p>
+
+        </div>
+
+
+        <a href="/complaint"
+           class="main-btn">
+
+            + New complaint
+
+        </a>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div>
+
+            <span>✿</span>
+
+            <h3>
+                {{ complaints|length }}
+            </h3>
+
+            <p>
+                Total complaints
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span>🌱</span>
+
+            <h3>
+
+                {{
+                complaints
+                |selectattr("status","equalto","Pending")
+                |list
+                |length
+                }}
+
+            </h3>
+
+            <p>
+                Pending
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span>♡</span>
+
+            <h3>
+
+                {{
+                complaints
+                |selectattr("status","equalto","Resolved")
+                |list
+                |length
+                }}
+
+            </h3>
+
+            <p>
+                Resolved
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="complaints-section">
+
+        <div class="section-title">
+
+            <h2>
+                Your complaints
+            </h2>
+
+            <span>
+                {{ complaints|length }} total
+            </span>
+
+        </div>
+
+
+        {% if complaints %}
+
+        <div class="complaint-grid">
+
+
+            {% for c in complaints %}
+
+            <div class="complaint-item">
+
+                <div class="complaint-top">
+
+                    <span class="category">
+                        {{ c.category }}
+                    </span>
+
+
+                    <span class="status">
+
+                        {{ c.status }}
+
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Complaint #{{ c.id }}
+                </h3>
+
+
+                <p>
+                    {{ c.description }}
+                </p>
+
+
+                <small>
+                    {{ c.date }}
+                </small>
+
+            </div>
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            <div>
+                🌷
+            </div>
+
+            <h3>
+                No complaints yet
+            </h3>
+
+            <p>
+                Your hostel space is looking peaceful!
+            </p>
+
+            <a href="/complaint">
+                Report an issue →
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

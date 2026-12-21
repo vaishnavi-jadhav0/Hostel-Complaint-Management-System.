@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}
+Admin | HostelBloom
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard">
+
+    <div class="dashboard-head">
+
+        <div>
+
+            <p class="section-label">
+                HOSTEL MANAGEMENT
+            </p>
+
+            <h1>
+                Admin Dashboard ✿
+            </h1>
+
+            <p>
+                Keep the hostel happy,
+                one complaint at a time.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="admin-list">
+
+        <div class="section-title">
+
+            <h2>
+                All complaints
+            </h2>
+
+            <span>
+                {{ complaints|length }} total
+            </span>
+
+        </div>
+
+
+        {% for c in complaints %}
+
+        <div class="admin-card">
+
+
+            <div class="admin-info">
+
+                <span class="category">
+                    {{ c.category }}
+                </span>
+
+
+                <h3>
+                    {{ c.name }}
+                </h3>
+
+
+                <p>
+                    {{ c.description }}
+                </p>
+
+
+                <small>
+                    {{ c.email }} • {{ c.date }}
+                </small>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="/update/{{ c.id }}"
+                class="status-form">
+
+
+                <select name="status">
+
+                    <option
+                    {% if c.status == "Pending" %}
+                    selected
+                    {% endif %}>
+                        Pending
+                    </option>
+
+
+                    <option
+                    {% if c.status == "In Progress" %}
+                    selected
+                    {% endif %}>
+                        In Progress
+                    </option>
+
+
+                    <option
+                    {% if c.status == "Resolved" %}
+                    selected
+                    {% endif %}>
+                        Resolved
+                    </option>
+
+                </select>
+
+
+                <button type="submit">
+                    Update
+                </button>
+
+            </form>
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            <div>
+                🌷
+            </div>
+
+            <h3>
+                No complaints yet
+            </h3>
+
+            <p>
+                Everything is peaceful for now.
+            </p>
+
+        </div>
+
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login | HostelBloom
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-flower">
+            ♡
+        </div>
+
+        <p class="section-label">
+            WELCOME BACK
+        </p>
+
+        <h1>
+            Good to see you
+        </h1>
+
+        <p class="auth-subtitle">
+            Let's make hostel life a little easier.
+        </p>
+
+
+        <form method="POST">
+
+            <label>
+                Email address
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+            >
+
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Your password"
+                required
+            >
+
+
+            <button type="submit">
+                Login ♡
+            </button>
+
+        </form>
+
+
+        <p class="bottom-text">
+
+            New here?
+
+            <a href="/register">
+                Create an account
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}
